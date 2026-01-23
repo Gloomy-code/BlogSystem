@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.atguigu.mapper.TagMapper">
+
+    <resultMap id="BaseResultMap" type="com.atguigu.pojo.Tag">
+            <id property="tid" column="tid" />
+            <result property="tagName" column="tag_name" />
+            <result property="tagColor" column="tag_color" />
+            <result property="createTime" column="create_time" />
+            <result property="updateTime" column="update_time" />
+            <result property="version" column="version" />
+            <result property="isDeleted" column="is_deleted" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        tid,tag_name,tag_color,create_time,update_time,version,
+        is_deleted
+    </sql>
+    
+    <!-- 查询热门标签（按使用次数排序） -->
+    <select id="selectHotTags" resultType="map">
+        SELECT 
+            t.tid, t.tag_name, t.tag_color, COUNT(at.tag_id) AS use_count
+        FROM blog_tag t
+        LEFT JOIN blog_article_tag at ON t.tid = at.tag_id
+        WHERE t.is_deleted = 0
+        GROUP BY t.tid, t.tag_name, t.tag_color
+        ORDER BY use_count DESC
+        LIMIT #{limit}
+    </select>
+    
+    <!-- 查询标签云数据（所有标签及使用次数） -->
+    <select id="selectTagCloud" resultType="map">
+        SELECT 
+            t.tid, t.tag_name, t.tag_color, COUNT(at.tag_id) AS use_count
+        FROM blog_tag t
+        LEFT JOIN blog_article_tag at ON t.tid = at.tag_id
+        WHERE t.is_deleted = 0
+        GROUP BY t.tid, t.tag_name, t.tag_color
+        ORDER BY use_count DESC
+    </select>
+
+</mapper>

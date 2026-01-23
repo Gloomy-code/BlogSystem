@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.atguigu.mapper.ArticleTagMapper">
+
+    <resultMap id="BaseResultMap" type="com.atguigu.pojo.ArticleTag">
+        <id property="id" column="id" />
+        <result property="articleId" column="article_id" />
+        <result property="tagId" column="tag_id" />
+        <result property="createTime" column="create_time" />
+    </resultMap>
+
+    <!-- 根据文章ID查询标签列表 -->
+    <select id="selectTagsByArticleId" resultType="com.atguigu.pojo.vo.TagVo">
+        SELECT t.tid, t.tag_name AS tagName, t.tag_color AS tagColor
+        FROM blog_article_tag at
+        LEFT JOIN blog_tag t ON at.tag_id = t.tid
+        WHERE at.article_id = #{articleId} AND t.is_deleted = 0
+    </select>
+
+    <!-- 批量插入文章标签关联 -->
+    <insert id="batchInsert">
+        INSERT INTO blog_article_tag (article_id, tag_id, create_time) VALUES
+        <foreach collection="tagIds" item="tagId" separator=",">
+            (#{articleId}, #{tagId}, NOW())
+        </foreach>
+    </insert>
+
+    <!-- 根据文章ID删除所有标签关联 -->
+    <delete id="deleteByArticleId">
+        DELETE FROM blog_article_tag WHERE article_id = #{articleId}
+    </delete>
+
+    <!-- 统计标签使用次数 -->
+    <select id="countByTagId" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM blog_article_tag WHERE tag_id = #{tagId}
+    </select>
+
+</mapper>

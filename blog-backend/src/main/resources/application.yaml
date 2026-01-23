@@ -1,0 +1,52 @@
+# server配置
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+# 连接池配置,redis的配置
+spring:
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
+    druid:
+      url: jdbc:mysql:///blog_db
+      username: root
+      password: Dfy123098!
+      driver-class-name: com.mysql.cj.jdbc.Driver
+
+  data:
+    redis:
+      host: 192.168.73.135
+      port: 6379
+      password: 123456 # 如果Redis没有密码则留空
+      timeout: 10000ms
+      database: 0
+
+
+
+# mybatis-plus的配置
+mybatis-plus:
+  type-aliases-package: com.atguigu.pojo
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      logic-delete-field: isDeleted  #全局逻辑删除
+      id-type: auto #主键策略自增长
+      table-prefix: blog_ # 设置表的前缀
+
+#jwt配置
+jwt:
+  token:
+    tokenExpiration: 120 #有效时间,单位分钟
+    tokenSignKey: headline123456  #当前程序签名秘钥 自定义
+
+#文件上传配置
+upload:
+  path: ./uploads
+
+spring.servlet.multipart:
+  max-file-size: 10MB
+  max-request-size: 10MB
+
+

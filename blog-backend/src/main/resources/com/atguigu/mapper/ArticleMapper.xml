@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.atguigu.mapper.ArticleMapper">
+
+    <resultMap id="BaseResultMap" type="com.atguigu.pojo.Article">
+            <id property="aid" column="aid" />
+            <result property="title" column="title" />
+            <result property="summary" column="summary" />
+            <result property="content" column="content" />
+            <result property="coverImage" column="cover_image" />
+            <result property="categoryId" column="category_id" />
+            <result property="authorId" column="author_id" />
+            <result property="viewCount" column="view_count" />
+            <result property="likeCount" column="like_count" />
+            <result property="commentCount" column="comment_count" />
+            <result property="isTop" column="is_top" />
+            <result property="status" column="status" />
+            <result property="createTime" column="create_time" />
+            <result property="updateTime" column="update_time" />
+            <result property="publishTime" column="publish_time" />
+            <result property="version" column="version" />
+            <result property="isDeleted" column="is_deleted" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        aid,title,summary,content,cover_image,category_id,
+        author_id,view_count,like_count,comment_count,is_top,
+        status,create_time,update_time,publish_time,version,
+        is_deleted
+    </sql>
+    
+    <!-- 分页查询文章列表（含作者、分类信息） -->
+    <select id="selectArticleListPage" resultType="map">
+        SELECT 
+            a.aid, a.title, a.summary, a.cover_image, a.view_count, a.like_count, a.comment_count,
+            a.is_top, a.status, a.create_time, a.publish_time,
+            c.category_name,
+            u.nick_name AS author_name, u.avatar AS author_avatar
+        FROM blog_article a
+        LEFT JOIN blog_category c ON a.category_id = c.cid
+        LEFT JOIN blog_user u ON a.author_id = u.uid
+        WHERE a.is_deleted = 0 AND a.status = 1
+        <if test="categoryId != null and categoryId != 0">
+            AND a.category_id = #{categoryId}
+        </if>
+        <if test="isTop != null">
+            AND a.is_top = #{isTop}
+        </if>
+        ORDER BY a.is_top DESC, a.create_time DESC
+    </select>
+    
+    <!-- 查询文章详情（含作者、分类信息） -->
+    <select id="selectArticleDetail" resultType="com.atguigu.pojo.vo.ArticleDetailVo">
+        SELECT 
+            a.aid, a.title, a.summary, a.content, a.cover_image, a.view_count, a.like_count, a.comment_count,
+            a.is_top, a.status, a.create_time, a.update_time, a.publish_time,
+            c.cid AS categoryId, c.category_name,
+            u.uid AS authorId, u.nick_name AS authorName, u.avatar AS authorAvatar
+        FROM blog_article a
+        LEFT JOIN blog_category c ON a.category_id = c.cid
+        LEFT JOIN blog_user u ON a.author_id = u.uid
+        WHERE a.aid = #{aid} AND a.is_deleted = 0
+    </select>
+    
+    <!-- 搜索文章 -->
+    <select id="searchArticles" resultType="map">
+        SELECT 
+            a.aid, a.title, a.summary, a.cover_image, a.view_count, a.like_count, a.comment_count,
+            a.is_top, a.status, a.create_time, a.publish_time,
+            c.category_name,
+            u.nick_name AS author_name, u.avatar AS author_avatar
+        FROM blog_article a
+        LEFT JOIN blog_category c ON a.category_id = c.cid
+        LEFT JOIN blog_user u ON a.author_id = u.uid
+        WHERE a.is_deleted = 0 AND a.status = 1
+        <if test="keyword != null and keyword != ''">
+            AND (a.title LIKE CONCAT('%', #{keyword}, '%') OR a.content LIKE CONCAT('%', #{keyword}, '%'))
+        </if>
+        ORDER BY a.create_time DESC
+    </select>
+    
+    <!-- 根据标签查询文章 -->
+    <select id="selectArticlesByTag" resultType="map">
+        SELECT 
+            a.aid, a.title, a.summary, a.cover_image, a.view_count, a.like_count, a.comment_count,
+            a.is_top, a.status, a.create_time, a.publish_time,
+            c.category_name,
+            u.nick_name AS author_name, u.avatar AS author_avatar
+        FROM blog_article a
+        LEFT JOIN blog_category c ON a.category_id = c.cid
+        LEFT JOIN blog_user u ON a.author_id = u.uid
+        INNER JOIN blog_article_tag at ON a.aid = at.article_id
+        WHERE a.is_deleted = 0 AND a.status = 1 AND at.tag_id = #{tagId}
+        ORDER BY a.create_time DESC
+    </select>
+    
+    <!-- 统计分类下的文章数量 -->
+    <select id="countByCategoryId" resultType="java.lang.Integer">
+        SELECT COUNT(*)
+        FROM blog_article
+        WHERE category_id = #{categoryId} AND is_deleted = 0 AND status = 1
+    </select>
+
+</mapper>
