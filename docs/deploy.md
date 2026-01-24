@@ -1,9 +1,12 @@
 ##Redis部署经验
+
  一、环境准备
+ 
 1.1 工具安装
   - MobaXterm：SSH客户端，用于连接Linux虚拟机
   - Redis 6.2+：服务端程序
   - SpringBoot 2.7+：后端框架
+
 1.2 Linux服务器配置
 *关闭防火墙（CentOS/RHEL）
   sudo systemctl stop firewalld
@@ -12,6 +15,7 @@
   sudo ufw disable
 
 二、Redis服务器配置
+
 2.1 修改核心配置
 1.备份原配置文件
    cp /root/redis-6.2.14/redis.conf
