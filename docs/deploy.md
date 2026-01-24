@@ -52,6 +52,7 @@
   ping  测试响应,返回pong便是成功
   
 3.2 远程连接测试
+
   redis-cli -h 192.168.x.x -p 6379 本机连接虚拟机Redis
   
   auth your_redis_password  认证
@@ -61,35 +62,57 @@
 四、SpringBoot项目集成
 
 4.1 application.yml配置
+
   spring:
+  
     data:
+    
       redis:
+      
         host: 192.168.73.135
+        
         port: 6379
+        
         password: 123456 # 如果Redis没有密码则留空
+        
         timeout: 10000ms
+        
         database: 0
         
+        
  配置要点:
+ 
   host:虚拟机IP
+  
   port:端口默认6379
+  
   password:与redis.conf一致
+  
   timeout:防止连接超时
   
 五、安全加固(生产环境)
 
   开发环境可以关闭保护模式,生产环境必须开启
+  
   # 生产环境推荐
+  
     bind 127.0.0.1  # 仅监听本地
+    
     protected-mode yes  # 开启保护
+    
     requirepass 复杂密码  # 强密码
     
 六、验证清单
 
 部署后检查:
+
 redis-cli ping 返回pong
+
 redis-cli -h 虚拟机ip 能远程连接
+
 SpringBoot启动不报Redis连接错误
+
 info server 查询服务器信息正常
+
 网络策略允许6379端口通信
   
