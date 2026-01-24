@@ -89,3 +89,24 @@ cd blog-backend
 # 5. 启动项目
 mvn spring-boot:run
 # 或 IDEA 运行 Main.java
+
+后端启动后,访问:
+https://localhost:8080/api
+
+### 前端启动
+
+# 1. 进入前端目录
+cd blog-frontend
+
+# 2. 安装依赖
+npm install
+
+# 3. 配置后端接口地址
+# 编辑 .env.development
+VITE_API_BASE_URL=http://localhost:8080/api
+
+# 4. 启动开发服务器
+npm run dev
+
+# 5. 浏览器访问
+http://localhost:3000
