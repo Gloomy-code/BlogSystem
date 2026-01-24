@@ -9,9 +9,13 @@
 
 1.2 Linux服务器配置
 *关闭防火墙（CentOS/RHEL）
+
   sudo systemctl stop firewalld
+  
   sudo systemctl disable firewalld
+  
   *或Ubuntu系统
+  
   sudo ufw disable
 
 二、Redis服务器配置
