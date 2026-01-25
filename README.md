@@ -93,8 +93,11 @@ mvn spring-boot:run
 后端启动后,访问:
 https://localhost:8080/api
 
+```
+
 ### 前端启动
 
+```bash
 # 1. 进入前端目录
 cd blog-frontend
 
@@ -110,3 +113,4 @@ npm run dev
 
 # 5. 浏览器访问
 http://localhost:3000
+
